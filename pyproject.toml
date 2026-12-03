@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "precis-lookups"
+version = "0.0.1"
+description = "Outside lookups for an assistant, as plugins of mcp-dispatch: web search, research answers, Wolfram Alpha, video transcripts, encyclopedia articles, web pages and news behind one cache. The code moves here from precis-mcp."
+readme = "README.md"
+requires-python = ">=3.12"
+# the code comes from precis-mcp, which is GPL-3.0-or-later
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Reto Stamm", email = "reto@retostamm.com" }]
+keywords = ["mcp", "mcp-dispatch", "precis", "search", "cache"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Repository = "https://github.com/retospect/precis-lookups"
+Changelog = "https://github.com/retospect/precis-lookups/blob/main/CHANGELOG.md"
+
+# 0.0.1 holds no code: the wheel is its metadata, so that nothing in it can
+# shadow a package that precis-mcp still ships. The first module that moves
+# here replaces this with its package.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
